@@ -1,0 +1,23 @@
+{
+    "project": "Desktop Organizer & Batch Renamer",
+    "week": 2,
+    "challenge": "Kiro Week 2 - Lazy Automation",
+    "author": "Uday Kumar",
+    "description": "Automates organizing folders and batch renaming files",
+    "kiro_used": false,
+    "date": "2025-12-07",
+    "version": "1.0.0",
+    "technologies": [
+        "Python",
+        "argparse",
+        "pytest"
+    ],
+    "features": [
+        "Desktop/Folder Organization by file type",
+        "Batch File Renaming with patterns",
+        "Dry-run mode for safety",
+        "Manifest-based undo functionality",
+        "Sequential and date-based naming",
+        "Conflict-safe file operations"
+    ]
+}

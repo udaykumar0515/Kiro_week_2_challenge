@@ -1,0 +1,194 @@
+================================================================================
+KIRO WEEK 2 CHALLENGE - Desktop Organizer & Batch Renamer
+HOW TO RUN
+================================================================================
+
+PREREQUISITES:
+--------------
+1. Python 3.7 or higher installed
+2. Install dependencies:
+   pip install -r requirements.txt
+
+================================================================================
+FEATURE 1: DESKTOP/FOLDER ORGANIZER
+================================================================================
+
+DRY RUN (Preview Only - Recommended First):
+-------------------------------------------
+python main.py --source "C:\Users\YourName\Desktop" --dry-run
+
+This will:
+- Scan all files in the source directory
+- Show which files would be moved to which category folders
+- Display any conflicts or warnings
+- NOT make any actual changes to your files
+
+APPLY CHANGES (Actually Move Files):
+------------------------------------
+python main.py --source "C:\Users\YourName\Desktop" --apply
+
+This will:
+- Create category folders (Images, Videos, Docs, Audio, Archives, Code, Others)
+- Move files to appropriate folders based on extensions
+- Handle filename conflicts by appending numbers
+- Skip locked files with warnings
+- Generate a manifest file for undo: manifests/manifest_TIMESTAMP.json
+
+ORGANIZE A SPECIFIC FOLDER:
+---------------------------
+python main.py --source "D:\Downloads" --apply
+
+================================================================================
+FEATURE 2: BATCH RENAMER
+================================================================================
+
+PREVIEW RENAME (Dry Run):
+------------------------
+python main.py --source "C:\Users\YourName\Photos" --rename --pattern "vacation_{num}" --dry-run
+
+This will show:
+- IMG_001.jpg → vacation_001.jpg
+- IMG_002.jpg → vacation_002.jpg
+- (No actual changes made)
+
+APPLY RENAME:
+-------------
+python main.py --source "C:\Users\YourName\Photos" --rename --pattern "vacation_{num}" --apply
+
+RENAME WITH DATE:
+-----------------
+python main.py --source "C:\Users\YourName\Docs" --rename --pattern "report_{date}" --apply
+
+Output:
+- document.pdf → report_2025_12_07.pdf
+- notes.txt → report_2025_12_07_1.txt
+
+FIND AND REPLACE IN FILENAMES:
+------------------------------
+python main.py --source "C:\Users\YourName\Files" --rename --find "old_name" --replace "new_name" --apply
+
+Output:
+- old_name_file1.txt → new_name_file1.txt
+- old_name_file2.pdf → new_name_file2.pdf
+
+FILTER BY FILE TYPE:
+--------------------
+python main.py --source "C:\Users\YourName\Photos" --rename --pattern "photo_{num}" --filter "*.jpg" --apply
+
+This will only rename .jpg files, ignoring others.
+
+================================================================================
+UNDO FUNCTIONALITY
+================================================================================
+
+Every --apply operation creates a manifest file in the manifests/ folder:
+manifests/manifest_2025_12_07_21_30_45.json
+
+To UNDO any operation:
+----------------------
+python main.py --undo manifests/manifest_2025_12_07_21_30_45.json
+
+This will:
+- Restore all files to their original locations
+- Restore original filenames
+- Verify file integrity using SHA256 hashes
+- Show detailed undo progress
+
+LIST ALL AVAILABLE MANIFESTS:
+-----------------------------
+python main.py --list-manifests
+
+================================================================================
+COMBINED USAGE EXAMPLES
+================================================================================
+
+Example 1: Clean Desktop Then Rename Photos
+--------------------------------------------
+Step 1: python main.py --source "C:\Users\YourName\Desktop" --apply
+Step 2: python main.py --source "C:\Users\YourName\Desktop\Images" --rename --pattern "desktop_pic_{num}" --apply
+
+Example 2: Organize Downloads and Rename Documents
+---------------------------------------------------
+Step 1: python main.py --source "D:\Downloads" --dry-run
+Step 2: python main.py --source "D:\Downloads" --apply
+Step 3: python main.py --source "D:\Downloads\Docs" --rename --pattern "download_{date}" --apply
+
+Example 3: Safe Testing Workflow
+---------------------------------
+Step 1: python main.py --source "C:\TestFolder" --dry-run
+Step 2: python main.py --source "C:\TestFolder" --apply
+Step 3: (If something went wrong) python main.py --undo manifests/manifest_LATEST.json
+
+================================================================================
+RUNNING TESTS
+================================================================================
+
+Run all tests:
+--------------
+pytest
+
+Run with verbose output:
+-----------------------
+pytest -v
+
+Run specific test file:
+----------------------
+pytest tests/test_organizer.py
+pytest tests/test_renamer.py
+
+Run with coverage:
+-----------------
+pytest --cov=src tests/
+
+================================================================================
+SAFETY FEATURES
+================================================================================
+
+1. DRY RUN BY DEFAULT: Always use --dry-run first to preview changes
+2. MANIFEST GENERATION: Every --apply creates an undo file
+3. HASH VERIFICATION: Files are verified using SHA256 before/after
+4. CONFLICT RESOLUTION: Duplicate filenames get suffixes (file_1.txt, file_2.txt)
+5. LOCKED FILE HANDLING: Skips locked files with warnings
+6. NO AUTO-DELETE: This tool NEVER deletes files
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+Error: "Permission denied"
+--------------------------
+- Close any programs using the files
+- Run as Administrator (right-click PowerShell → Run as Administrator)
+- Check if files are read-only
+
+Error: "File not found"
+-----------------------
+- Verify the source path is correct
+- Use absolute paths, not relative
+- On Windows, use quotes around paths with spaces
+
+Undo Failed:
+-----------
+- Check if manifest file exists
+- Ensure target files haven't been manually moved
+- Verify disk space is available
+
+================================================================================
+ADDITIONAL OPTIONS
+================================================================================
+
+View all available commands:
+----------------------------
+python main.py --help
+
+Enable verbose logging:
+----------------------
+python main.py --source "PATH" --apply --verbose
+
+Skip confirmation prompts (use with caution):
+---------------------------------------------
+python main.py --source "PATH" --apply --yes
+
+================================================================================
+END OF INSTRUCTIONS
+================================================================================

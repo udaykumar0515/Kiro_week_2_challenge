@@ -1,0 +1,20 @@
+# Desktop Organizer & Batch Renamer - Requirements
+# Kiro Week 2 Challenge
+
+# Testing Framework
+pytest>=7.4.0
+pytest-cov>=4.1.0
+
+# Optional: File watching (for future auto-organize feature)
+watchdog>=3.0.0
+
+# Optional: Progress bars for large operations
+tqdm>=4.66.0
+
+# Optional: Enhanced terminal colors (Windows compatibility)
+colorama>=0.4.6
+
+# Development Dependencies (optional)
+# black>=23.0.0          # Code formatting
+# flake8>=6.0.0          # Linting
+# mypy>=1.0.0            # Type checking
