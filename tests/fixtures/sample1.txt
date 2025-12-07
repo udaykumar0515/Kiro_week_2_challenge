@@ -1,0 +1,3 @@
+This is a sample text file for testing the Desktop Organizer & Batch Renamer.
+
+It should be categorized as a Document.
