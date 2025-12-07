@@ -419,4 +419,4 @@ Kiro Week 2 Challenge - AI for Bharat Program
 
 ---
 
-**Made with ❤️ for the Kiro Week 2 Challenge**
+**Made for the Kiro Week 2 Challenge**
